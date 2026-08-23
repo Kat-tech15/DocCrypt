@@ -128,6 +128,8 @@ def change_password(request):
 
         AuditService.password_changed(request)
         
+        messages.info(request, "Password changed successfully.")
+
 
         login(request, request.user)
 

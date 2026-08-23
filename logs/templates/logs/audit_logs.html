@@ -225,99 +225,102 @@ AUDIT TABLE
 ===================================== -->
 
 <div class="card">
+    
+    <div class="table-responsive">
 
-    <table>
+        <table>
 
-        <thead>
+            <thead>
 
-            <tr>
-                <th>No.</th>
-                <th>Date</th>
-                <th>User</th>
-                <th>Action</th>
-                <th>Description</th>
-                <th>IP Address</th>
+                <tr>
+                    <th>No.</th>
+                    <th>Date</th>
+                    <th>User</th>
+                    <th>Action</th>
+                    <th>Description</th>
+                    <th>IP Address</th>
 
-            </tr>
+                </tr>
 
-        </thead>
+            </thead>
 
-        <tbody>
+            <tbody>
 
-            {% for log in page_obj %}
+                {% for log in page_obj %}
 
-            <tr>
-                <td>
-                    {{ page_obj.start_index|add:forloop.counter0 }}
-                </td>
-                <td>
-                    {{ log.created_at|date:"d M Y H:i" }}
-                </td>
+                <tr>
+                    <td>
+                        {{ page_obj.start_index|add:forloop.counter0 }}
+                    </td>
+                    <td>
+                        {{ log.created_at|date:"d M Y H:i" }}
+                    </td>
 
-                <td>
-                    {{ log.user.username }}
-                </td>
+                    <td>
+                        {{ log.user.username }}
+                    </td>
 
-                <td>
+                    <td>
 
-                    {% if log.action == "LOGIN" %}
-                        <span class="badge badge-success">
+                        {% if log.action == "LOGIN" %}
+                            <span class="badge badge-success">
 
-                    {% elif log.action == "LOGOUT" %}
-                        <span class="badge badge-secondary">
+                        {% elif log.action == "LOGOUT" %}
+                            <span class="badge badge-secondary">
 
-                    {% elif log.action == "UPLOAD" %}
-                        <span class="badge badge-info">
+                        {% elif log.action == "UPLOAD" %}
+                            <span class="badge badge-info">
 
-                    {% elif log.action == "DOWNLOAD" %}
-                        <span class="badge badge-primary">
+                        {% elif log.action == "DOWNLOAD" %}
+                            <span class="badge badge-primary">
 
-                    {% elif log.action == "UPDATE" %}
-                        <span class="badge badge-warning">
+                        {% elif log.action == "UPDATE" %}
+                            <span class="badge badge-warning">
 
-                    {% elif log.action == "DELETE" %}
-                        <span class="badge badge-danger">
+                        {% elif log.action == "DELETE" %}
+                            <span class="badge badge-danger">
 
-                    {% else %}
-                        <span class="badge badge-secondary">
+                        {% else %}
+                            <span class="badge badge-secondary">
 
-                    {% endif %}
+                        {% endif %}
 
-                        {{ log.get_action_display }}
+                            {{ log.get_action_display }}
 
-                    </span>
+                        </span>
 
-                </td>
+                    </td>
 
-                <td>
-                    {{ log.description }}
-                </td>
+                    <td>
+                        {{ log.description }}
+                    </td>
 
-                <td>
-                    {{ log.ip_address }}
-                </td>
+                    <td>
+                        {{ log.ip_address }}
+                    </td>
 
-            </tr>
+                </tr>
 
-            {% empty %}
+                {% empty %}
 
-            <tr>
+                <tr>
 
-                <td colspan="5" class="table-empty">
+                    <td colspan="6" class="table-empty">
 
-                    <i class="bi bi-folder2-open"></i>
+                        <i class="bi bi-folder2-open"></i>
 
-                    No audit logs found.
+                        No audit logs found.
 
-                </td>
+                    </td>
 
-            </tr>
+                </tr>
 
-            {% endfor %}
+                {% endfor %}
 
-        </tbody>
+            </tbody>
 
-    </table>
+        </table>
+    </div>
 
 </div>
 

@@ -17,12 +17,12 @@ class AuditLog(models.Model):
         DOWNLOAD = "DOWNLOAD", "Download"
         PREVIEW = "PREVIEW", "Preview"
 
-        PASSWORD_CHANGE = "PASSWORD_CHANGE", "Password Changed"
-        PASSWORD_RESET = "PASSWORD_RESET", "Password Reset"
+        PASSWORD_CHANGE = "PASSWORD_CHANGE", "Password"
+        PASSWORD_RESET = "PASSWORD_RESET", "Password"
 
-        ACCOUNT_ACTIVATED = "ACCOUNT_ACTIVATED", "Account Activated"
-        ACCOUNT_EDITED = "ACCOUNT_EDITED", "Account Edited"
-        ACCOUNT_DEACTIVATED = "ACCOUNT_DEACTIVATED", "Account Deactivated"
+        ACCOUNT_ACTIVATED = "ACCOUNT_ACTIVATED", "Activate"
+        ACCOUNT_EDITED = "ACCOUNT_EDITED", "Edit"
+        ACCOUNT_DEACTIVATED = "ACCOUNT_DEACTIVATED", "Deactivate"
 
     user = models.ForeignKey(CustomUser, on_delete=models.CASCADE, null=True, blank=True, related_name="audit_logs")
     action = models.CharField(max_length=50, choices=Action.choices)

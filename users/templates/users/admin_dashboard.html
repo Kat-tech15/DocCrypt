@@ -274,89 +274,91 @@ RECENT DOCUMENTS
         View All</a>
 
     </div>
+    <div class="table-responsive">
+        <table>
 
-    <table>
+            <thead>
 
-        <thead>
+                <tr>
 
-            <tr>
+                    <th>Student</th>
 
-                <th>Student</th>
+                    <th>Document</th>
 
-                <th>Document</th>
+                    <th>Status</th>
 
-                <th>Status</th>
+                    <th>Date Uploaded</th>
 
-                <th>Date Uploaded</th>
+                </tr>
 
-            </tr>
+            </thead>
 
-        </thead>
+            <tbody>
 
-        <tbody>
+                {% for document in recent_documents %}
 
-            {% for document in recent_documents %}
+                <tr>
 
-            <tr>
+                    <td>
 
-                <td>
+                    <i class="bi bi-person-circle"></i>
 
-                <i class="bi bi-person-circle"></i>
+                    {{ document.student.full_name }}
 
-                {{ document.student.full_name }}
+                    </td>
+                    <td>
 
-                </td>
-                <td>
+                    <i class="bi bi-file-earmark-pdf-fill text-danger"></i>
 
-                <i class="bi bi-file-earmark-pdf-fill text-danger"></i>
+                    {{ document.title }}
 
-                {{ document.title }}
+                    </td>
+                    <td>
 
-                </td>
-                <td>
+                        {% if document.status == "ENCRYPTED" %}
 
-                    {% if document.status == "ENCRYPTED" %}
+                            <span class="badge badge-success">
 
-                        <span class="badge badge-success">
+                                {{ document.get_status_display }}
 
-                            {{ document.get_status_display }}
+                            </span>
 
-                        </span>
+                        {% else %}
 
-                    {% else %}
+                            <span class="badge badge-warning">
 
-                        <span class="badge badge-warning">
+                                {{ document.get_status_display }}
 
-                            {{ document.get_status_display }}
+                            </span>
 
-                        </span>
+                        {% endif %}
 
-                    {% endif %}
+                    </td>
 
-                </td>
+                    <td> {{ document.uploaded_at|date:"d M Y H:i" }} </td>
 
-                <td> {{ document.uploaded_at|date:"d M Y H:i" }} </td>
+                </tr>
 
-            </tr>
+                {% empty %}
 
-            {% empty %}
+                <tr>
+                    <td colspan="4" class="table-empty">
 
-            <tr>
-                <td colspan="4" class="table-empty">
+                    <i class="bi bi-folder2-open"></i>
 
-                <i class="bi bi-folder2-open"></i>
+                    No uploaded documents found.
 
-                No uploaded documents found.
+                    </td>
 
-                </td>
+                </tr>
 
-            </tr>
+                {% endfor %}
 
-            {% endfor %}
+            </tbody>
 
-        </tbody>
+        </table>
 
-    </table>
+    </div>
 
 </div>
 
@@ -381,97 +383,99 @@ RECENT STUDENTS
         View All</a>
 
     </div>
+    <div class="table-responsive">
+        <table>
 
-    <table>
+            <thead>
 
-        <thead>
+                <tr>
 
-            <tr>
+                    <th>Name</th>
 
-                <th>Name</th>
+                    <th>Admission Number</th>
 
-                <th>Admission Number</th>
+                    <th>Programme</th>
 
-                <th>Programme</th>
+                    <th>Status</th>
 
-                <th>Status</th>
+                </tr>
 
-            </tr>
+            </thead>
 
-        </thead>
+            <tbody>
 
-        <tbody>
+                {% for student in recent_students %}
 
-            {% for student in recent_students %}
+                <tr>
 
-            <tr>
-
-                
-
-                <td> <i class="bi bi-person-circle"></i>
-
-                    {{ student.full_name }} </td>
-
-                <td><span class="badge badge-secondary">
-
-                    {{ student.admission_number }} </span> 
-                </td>
-
-                <td> {{ student.programme }} </td>
-
-                <td>
-
-                    {% if student.status == "ACTIVE" %}
-
-                        <span class="badge badge-success">
-
-                            {{ student.get_status_display }}
-
-                        </span>
-
-                    {% elif student.status == "DEFERRED" %}
-
-                        <span class="badge badge-warning">
-
-                            {{ student.get_status_display }}
-
-                        </span>
                     
-                    {% elif student.status == "DEACTIVATED" %}
 
-                        <span class="badge badge-danger">
+                    <td> <i class="bi bi-person-circle"></i>
 
-                            {{ student.get_status_display }}
+                        {{ student.full_name }} </td>
 
-                        </span>
+                    <td><span class="badge badge-secondary">
 
-                    {% else %}
+                        {{ student.admission_number }} </span> 
+                    </td>
 
-                        <span class="badge badge-secondary">
+                    <td> {{ student.programme }} </td>
 
-                            {{ student.get_status_display }}
+                    <td>
 
-                        </span>
+                        {% if student.status == "ACTIVE" %}
 
-                    {% endif %}
+                            <span class="badge badge-success">
 
-                </td>
+                                {{ student.get_status_display }}
 
-            </tr>
+                            </span>
 
-            {% empty %}
+                        {% elif student.status == "DEFERRED" %}
 
-            <tr>
+                            <span class="badge badge-warning">
 
-                <td colspan="4">No registered students.</td>
+                                {{ student.get_status_display }}
 
-            </tr>
+                            </span>
+                        
+                        {% elif student.status == "DEACTIVATED" %}
 
-            {% endfor %}
+                            <span class="badge badge-danger">
 
-        </tbody>
+                                {{ student.get_status_display }}
 
-    </table>
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge badge-secondary">
+
+                                {{ student.get_status_display }}
+
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="4">No registered students.</td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+    
+    </div>
 
 </div>
 
@@ -484,20 +488,20 @@ QUICK ACTIONS
 
     <h2 class="card-title">Quick Actions</h2>
 
-    <div class="card-actions">
+    <div class="form-actions">
 
         <a href="{% url 'register_student' %}" class="btn btn-primary">
 
         <i class="bi bi-person-plus-fill"></i>
 
-        Register Student
+        Register
 
         </a>
         <a href="{% url 'upload_document' %}" class="btn btn-success">
 
         <i class="bi bi-cloud-upload-fill"></i>
 
-        Upload Document
+        Upload
 
         </a>
         <a href="{% url 'student_list' %}" class="btn btn-primary">

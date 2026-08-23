@@ -44,84 +44,81 @@ Students
 
     </div>
 
-    <div class="page-actions">
-
-        <a href="{% url 'register_student' %}" class="btn btn-success"><i class="bi bi-person-plus-fill"></i>
-        Register Student</a>
-       
-    </div>
-
 </div>
 
 <div class="card">
 
-    <table>
+    <div class="table-responsive">
 
-        <thead>
+        <table>
 
-            <tr>
+            <thead>
 
-                <th>Admission Number</th>
+                <tr>
 
-                <th>Name</th>
+                    <th>Admission Number</th>
 
-                <th>Programme</th>
+                    <th>Name</th>
 
-                <th>Status</th>
+                    <th>Programme</th>
 
-                <th>Actions</th>
+                    <th>Status</th>
 
-            </tr>
+                    <th>Actions</th>
 
-        </thead>
+                </tr>
 
-        <tbody>
+            </thead>
 
-        {% for student in students %}
+            <tbody>
 
-            <tr>
+            {% for student in students %}
 
-                <td>{{ student.admission_number }}</td>
+                <tr>
 
-                <td>{{ student.full_name }}</td>
+                    <td>{{ student.admission_number }}</td>
 
-                <td>{{ student.programme }}</td>
+                    <td>{{ student.full_name }}</td>
 
-                <td>
+                    <td>{{ student.programme }}</td>
 
-                    <span class="badge badge-success">
+                    <td>
 
-                        {{ student.get_status_display }}
+                        <span class="badge badge-success">
 
-                    </span>
+                            {{ student.get_status_display }}
 
-                </td>
+                        </span>
 
-                <td>
+                    </td>
 
-                    <a href="{% url 'student_detail' student.id %}" class="btn btn-primary btn-small">View</a>
+                    <td>
 
-                </td>
+                        <a href="{% url 'student_detail' student.id %}" class="btn btn-primary btn-small">View</a>
 
-            </tr>
+                    </td>
 
-        {% empty %}
+                </tr>
 
-            <tr>
+            {% empty %}
 
-                <td colspan="5" style="text-align:center;">
+                <tr>
 
-                    No students found.
+                    <td colspan="5" style="text-align:center;">
 
-                </td>
+                        No students found.
 
-            </tr>
+                    </td>
 
-        {% endfor %}
+                </tr>
 
-        </tbody>
+            {% endfor %}
 
-    </table>
+            </tbody>
+
+        </table>
+    
+    </div>
     {% if students.has_other_pages %}
 
     <div class="pagination">

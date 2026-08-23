@@ -48,15 +48,15 @@ Student Status
 
         <div class="form-actions">
 
-            <a href="{% url 'student_detail' student.id %}" class="btn btn-secondary btn-edit">Cancel</a>
+            <a href="{% url 'student_detail' student.id %}" class="btn btn-secondary btn-edit"><i class="bi bi-x-circle"></i>Cancel</a>
 
             {% if student.status == student.Status.ACTIVE %}
 
-                <button type="submit" class="btn btn-danger btn-edit">Deactivate</button>
+                <button type="submit" class="btn btn-danger btn-edit"><i class="bi bi-person-x-fill"></i>Deactivate</button>
 
             {% else %}
 
-                <button type="submit" class="btn btn-success btn-edit">Activate</button>
+                <button type="submit" class="btn btn-success btn-edit"><i class="bi bi-person-check-fill"></i>Activate</button>
 
             {% endif %}
 

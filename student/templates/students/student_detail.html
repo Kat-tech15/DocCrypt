@@ -12,7 +12,7 @@ Student Profile
 
             <i class="bi bi-arrow-left-circle"></i>
 
-            Back to Students
+            Back
 
         </a>
 </div>
@@ -124,85 +124,89 @@ Student Profile
 
     </div>
 
-    <table class="table">
+    <div class="table-responsive">
 
-        <thead>
+        <table class="table">
 
-            <tr>
+            <thead>
 
-                <th>Title</th>
+                <tr>
 
-                <th>Status</th>
+                    <th>Title</th>
 
-                <th>Date Uploaded</th>
+                    <th>Status</th>
 
-                <th>Action</th>
+                    <th>Date Uploaded</th>
 
-            </tr>
+                    <th>Action</th>
 
-        </thead>
+                </tr>
 
-        <tbody>
+            </thead>
 
-            {% for document in documents %}
+            <tbody>
 
-            <tr>
+                {% for document in documents %}
 
-                <td>
+                <tr>
 
-                    {{ document.title }}
+                    <td>
 
-                </td>
+                        {{ document.title }}
 
-                <td>
+                    </td>
 
-                    {% if document.status == "ENCRYPTED" %}
+                    <td>
 
-                        <span class="badge badge-success">
+                        {% if document.status == "ENCRYPTED" %}
 
-                            {{ document.get_status_display }}
+                            <span class="badge badge-success">
 
-                        </span>
+                                {{ document.get_status_display }}
 
-                    {% else %}
+                            </span>
 
-                        <span class="badge badge-warning">
+                        {% else %}
 
-                            {{ document.get_status_display }}
+                            <span class="badge badge-warning">
 
-                        </span>
+                                {{ document.get_status_display }}
 
-                    {% endif %}
+                            </span>
 
-                </td>
+                        {% endif %}
 
-                <td>
+                    </td>
 
-                    {{ document.uploaded_at|date:"d M Y" }}
+                    <td>
 
-                </td>
+                        {{ document.uploaded_at|date:"d M Y" }}
 
-                <td>
+                    </td>
 
-                    <a href="{% url 'preview_document' document.id %}" class="btn btn-success btn-small">Preview</a>
+                    <td>
 
-                </td>
+                        <a href="{% url 'preview_document' document.id %}" class="btn btn-success btn-small">Preview</a>
 
-            </tr>
+                    </td>
 
-            {% empty %}
+                </tr>
 
-            <tr>
+                {% empty %}
 
-                <td colspan="4" class="empty-table">No documents uploaded.</td>
+                <tr>
 
-            </tr>
+                    <td colspan="4" class="empty-table">No documents uploaded.</td>
 
-            {% endfor %}
+                </tr>
 
-        </tbody>
+                {% endfor %}
 
-    </table>
+            </tbody>
+
+        </table>
+
+    </div>
 
 </div>
 
@@ -211,23 +215,23 @@ Student Profile
 
     <h2>Administrator Actions</h2>
 
-    <div class="action-buttons">
+    <div class="form-actions">
 
         <a href="{% url 'edit_student' student.id %}" class="btn btn-primary">
             <i class="bi bi-pencil-square"></i>Edit Student</a>
 
         <a href="{% url 'upload_document_student' student.id %}" class="btn btn-success">
-            <i class="bi bi-cloud-upload-fill"></i>Upload Document</a>
+            <i class="bi bi-cloud-upload-fill"></i>Upload</a>
 
         {% if student.status == student.Status.ACTIVE %}
 
             <a href="{% url 'toggle_student_status' student.id %}" class="btn btn-danger">
-                <i class="bi bi-person-x-fill"></i>Deactivate Student</a>
+                <i class="bi bi-person-x-fill"></i>Deactivate</a>
 
         {% else %}
 
             <a href="{% url 'toggle_student_status' student.id %}" class="btn btn-success">
-                <i class="bi bi-person-check-fill"></i>Activate Student</a>
+                <i class="bi bi-person-check-fill"></i>Activate</a>
 
         {% endif %}
 

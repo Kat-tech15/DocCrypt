@@ -13,57 +13,60 @@ My Documents
 
 <div class="card">
 
-    <table>
+    <div class="table-responsive">
+        <table>
 
-        <thead>
+            <thead>
 
-            <tr>
-                <th>Title</th>
-                <th>Status</th>
-                <th>Upload Time</th>
-                <th>Action</th>
-            </tr>
+                <tr>
+                    <th>Title</th>
+                    <th>Status</th>
+                    <th>Upload Time</th>
+                    <th>Action</th>
+                </tr>
 
-        </thead>
+            </thead>
 
 
-        <tbody>
-            {% for document in documents %}
+            <tbody>
+                {% for document in documents %}
 
-            <tr>
-                <td>{{ document.title }}</td>
+                <tr>
+                    <td>{{ document.title }}</td>
 
-                <td>{{ document.status.lower }}</td>
+                    <td>{{ document.status.lower }}</td>
 
-                <td>{{ document.uploaded_at }}</td>
+                    <td>{{ document.uploaded_at }}</td>
 
-                <td >
+                    <td >
 
-                    <a href="{% url 'download_document' document.id %}" 
-                     class="btn btn-primary btn-small">
-                        Download
-                    </a>
-                
-                </td>
+                        <a href="{% url 'download_document' document.id %}" 
+                        class="btn btn-primary btn-small">
+                            Download
+                        </a>
+                    
+                    </td>
 
-            </tr>
+                </tr>
 
-            {% empty %}
+                {% empty %}
 
-            <tr>
+                <tr>
 
-                <td colspan="4">
+                    <td colspan="4">
 
-                No documents uploaded.
+                    No documents uploaded.
 
-                </td>
+                    </td>
 
-            </tr>
+                </tr>
 
-            {% endfor %}
-        </tbody>
+                {% endfor %}
+            </tbody>
 
-    </table>
+        </table>
+
+    </div>
 
     {% if documents.has_other_pages %}
 

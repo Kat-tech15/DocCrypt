@@ -26,7 +26,7 @@ Documents
                     type="text"
                     name="q"
                     value="{{ query }}"
-                    placeholder="Search students..."
+                    placeholder="Search documents..."
                     class="search-input">
 
             </div>
@@ -55,94 +55,99 @@ Documents
 
 <div class="card">
 
-    <table>
+    <div class="table-responsive">
 
-        <thead>
+        <table>
 
-            <tr>
+            <thead>
 
-                <th>Student</th>
+                <tr>
 
-                <th>Document</th>
+                    <th>Student</th>
 
-                <th>Status</th>
+                    <th>Document</th>
 
-                <th>Upload Time</th>
+                    <th>Status</th>
 
-                <th>Actions</th>
+                    <th>Upload Time</th>
 
-            </tr>
+                    <th>Actions</th>
 
-        </thead>
+                </tr>
 
-        <tbody>
+            </thead>
 
-        {% for document in documents %}
+            <tbody>
 
-            <tr>
+            {% for document in documents %}
 
-                <td>
+                <tr>
 
-                    {{ document.student.admission_number }}
+                    <td>
 
-                </td>
+                        {{ document.student.admission_number }}
 
-                <td>
-                    <i class="bi bi-file-earmark-pdf-fill text-danger"></i>
+                    </td>
 
-                    {{ document.title }}
+                    <td>
+                        <i class="bi bi-file-earmark-pdf-fill text-danger"></i>
 
-                </td>
+                        {{ document.title }}
 
-                <td>
+                    </td>
 
-                    {% if document.status == "ENCRYPTED" %}
+                    <td>
 
-                        <span class="badge badge-success">
+                        {% if document.status == "ENCRYPTED" %}
 
-                            {{ document.get_status_display }}
+                            <span class="badge badge-success">
 
-                        </span>
+                                {{ document.get_status_display }}
 
-                    {% else %}
+                            </span>
 
-                        <span class="badge badge-warning">
+                        {% else %}
 
-                            {{ document.get_status_display }}
+                            <span class="badge badge-warning">
 
-                        </span>
+                                {{ document.get_status_display }}
 
-                    {% endif %}
+                            </span>
 
-                </td>
+                        {% endif %}
 
-                <td>
+                    </td>
 
-                    {{ document.uploaded_at|date:"d M Y H:i" }}
+                    <td>
 
-                </td>
+                        {{ document.uploaded_at|date:"d M Y H:i" }}
 
-                <td>
+                    </td>
 
-                    <a href="{% url 'document_detail' document.id %}" class="btn btn-primary btn-small">View</a>
+                    <td>
 
-                </td>
+                        <a href="{% url 'document_detail' document.id %}" class="btn btn-primary btn-small">View</a>
 
-            </tr>
+                    </td>
 
-        {% empty %}
+                </tr>
 
-            <tr>
+            {% empty %}
 
-                <td colspan="5">No uploaded documents.</td>
+                <tr>
 
-            </tr>
+                    <td colspan="5">No uploaded documents.</td>
 
-        {% endfor %}
+                </tr>
 
-        </tbody>
+            {% endfor %}
 
-    </table>
+            </tbody>
+
+        </table>
+
+    </div> 
+     
     {% if documents.has_other_pages %}
 
     <div class="pagination">
