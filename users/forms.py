@@ -103,7 +103,7 @@ class LoginForm(forms.Form):
         widget=forms.TextInput(
             attrs={
                 **FORM_CONTROL,
-                "placeholder": "Admission Number",
+                "placeholder": "Username",
             }
         ),
     )

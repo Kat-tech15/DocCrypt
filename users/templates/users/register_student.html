@@ -27,8 +27,6 @@ Register Student
 
             {% csrf_token %}
 
-            <!-- Non-field Errors -->
-
             {% if form.non_field_errors %}
 
                 <div class="form-alert form-alert-danger">
@@ -48,10 +46,6 @@ Register Student
                 </div>
 
             {% endif %}
-
-            <!-- ==========================
-                 PERSONAL INFORMATION
-            =========================== -->
 
             <h3 class="form-section">
 
@@ -136,10 +130,6 @@ Register Student
                 </div>
 
             </div>
-
-            <!-- ==========================
-                 ACADEMIC INFORMATION
-            =========================== -->
 
             <h3 class="form-section">
 

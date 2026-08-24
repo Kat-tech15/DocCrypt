@@ -27,8 +27,6 @@ Activate Account
 
             {% csrf_token %}
 
-            <!-- Non-field errors -->
-
             {% if form.non_field_errors %}
 
                 <div class="form-alert form-alert-danger">
@@ -45,9 +43,6 @@ Activate Account
                 </div>
 
             {% endif %}
-
-
-            <!-- New Password -->
 
             <div class="form-group">
 
@@ -89,9 +84,6 @@ Activate Account
 
             </div>
 
-
-            <!-- Confirm Password -->
-
             <div class="form-group">
 
                 <label for="{{ form.confirm_password.id_for_label }}">
@@ -131,9 +123,6 @@ Activate Account
                 {% endfor %}
 
             </div>
-
-
-            <!-- Submit -->
 
             <div class="form-actions">
 

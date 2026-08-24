@@ -7,10 +7,6 @@ Administrator Dashboard
 
 {% block content %}
 
-<!-- =====================================
-PAGE HEADER
-====================================== -->
-
 <div class="page-header">
 
     <div>
@@ -35,14 +31,9 @@ PAGE HEADER
 
 </div>
 
-
-<!-- =====================================
-STATISTICS
-====================================== -->
     
 <div class="dashboard-grid">
 
-    <!-- Total Students -->
     <div class="dashboard-card">
 
         <div class="dashboard-card-header">
@@ -61,8 +52,6 @@ STATISTICS
 
     </div>
 
-
-    <!-- Active Students -->
     <div class="dashboard-card">
 
         <div class="dashboard-card-header">
@@ -81,8 +70,6 @@ STATISTICS
 
     </div>
 
-
-    <!-- Deferred Students -->
     <div class="dashboard-card">
 
         <div class="dashboard-card-header">
@@ -101,8 +88,6 @@ STATISTICS
 
     </div>
 
-
-    <!-- Graduated Students -->
     <div class="dashboard-card">
 
         <div class="dashboard-card-header">
@@ -121,8 +106,6 @@ STATISTICS
 
     </div>
 
-
-    <!-- Deactivated Students -->
     <div class="dashboard-card">
 
         <div class="dashboard-card-header">
@@ -141,8 +124,6 @@ STATISTICS
 
     </div>
 
-
-    <!-- Documents -->
     <div class="dashboard-card">
 
         <div class="dashboard-card-header">
@@ -202,6 +183,7 @@ STATISTICS
 
         </div>
     </div>
+
     <div class="card">
 
         <div class="page-header">
@@ -254,9 +236,6 @@ STATISTICS
 
     </div>
 </div>
-<!-- =====================================
-RECENT DOCUMENTS
-====================================== -->
 
 <div class="card">
 
@@ -342,7 +321,7 @@ RECENT DOCUMENTS
                 {% empty %}
 
                 <tr>
-                    <td colspan="4" class="table-empty">
+                    <td colspan="5" class="table-empty" style="text-align: center;">
 
                     <i class="bi bi-folder2-open"></i>
 
@@ -361,11 +340,6 @@ RECENT DOCUMENTS
     </div>
 
 </div>
-
-
-<!-- =====================================
-RECENT STUDENTS
-====================================== -->
 
 <div class="card">
 
@@ -465,8 +439,10 @@ RECENT STUDENTS
 
                 <tr>
 
-                    <td colspan="4">No registered students.</td>
-
+                    <td colspan="5" class="empty-table" style="text-align: center;">
+                        <i class="bi bi-folder2-open"></i>
+                        No registered students.
+                    </td>
                 </tr>
 
                 {% endfor %}
@@ -478,11 +454,6 @@ RECENT STUDENTS
     </div>
 
 </div>
-
-
-<!-- =====================================
-QUICK ACTIONS
-====================================== -->
 
 <div class="card">
 
@@ -521,11 +492,6 @@ QUICK ACTIONS
     </div>
 
 </div>
-
-
-<!-- =====================================
-SYSTEM STATUS
-====================================== -->
 
 <div class="card">
 

@@ -27,8 +27,6 @@ Login
 
             {% csrf_token %}
 
-            <!-- Non-field errors -->
-
             {% if form.non_field_errors %}
 
                 <div class="form-alert form-alert-danger">
@@ -48,8 +46,6 @@ Login
                 </div>
 
             {% endif %}
-
-            <!-- Admission Number -->
 
             <div class="form-group">
 
@@ -76,8 +72,6 @@ Login
                 {% endfor %}
 
             </div>
-
-            <!-- Password -->
 
             <div class="form-group">
 

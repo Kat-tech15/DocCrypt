@@ -24,326 +24,287 @@
 
 <body>
 
-    <!-- ==========================
-         Navigation
-    =========================== -->
-
     <header>
+            
+        <div class="navbar">
 
-       
-<div class="navbar">
+            <div class="navbar-left">
 
-    <!-- =================================
-         LEFT SIDE
-    ================================== -->
+                <div class="logo">
 
-    <div class="navbar-left">
+                    <a href="{% url 'dashboard' %}">
 
-        
-         <!-- Logo -->
+                        Doc<span>Crypt</span>
 
-        <div class="logo">
-
-            <a href="{% url 'dashboard' %}">
-
-                Doc<span>Crypt</span>
-
-            </a>
-
-        </div>
-
-        <!-- Hamburger -->
-
-        {% if request.user.is_authenticated %}
-
-            <button
-                type="button"
-                class="hamburger-btn"
-                id="hamburgerBtn"
-                aria-label="Open navigation menu"
-                aria-expanded="false"
-            >
-
-                <i class="bi bi-list"></i>
-
-            </button>
-
-        {% endif %}
-
-    </div>
-
-
-    {% if request.user.is_authenticated %}
-
-        <!-- =================================
-             NAVIGATION
-        ================================== -->
-
-        <nav id="mainNav">
-
-            {% if request.user.is_admin %}
-
-                <a href="{% url 'dashboard' %}">
-
-                    <i class="bi bi-speedometer2"></i>
-
-                    <span>Dashboard</span>
-
-                </a>
-
-                <a href="{% url 'student_list' %}">
-
-                    <i class="bi bi-people"></i>
-
-                    <span>Students</span>
-
-                </a>
-
-                <a href="{% url 'document_list' %}">
-
-                    <i class="bi bi-file-earmark-text"></i>
-
-                    <span>Documents</span>
-
-                </a>
-
-                <a href="{% url 'register_student' %}">
-
-                    <i class="bi bi-person-plus"></i>
-
-                    <span>Register Student</span>
-
-                </a>
-
-                <a href="{% url 'audit_logs' %}">
-
-                    <i class="bi bi-journal-text"></i>
-
-                    <span>Audit Logs</span>
-
-                </a>
-
-            {% elif request.user.is_student %}
-
-                <a href="{% url 'dashboard' %}">
-
-                    <i class="bi bi-speedometer2"></i>
-
-                    <span>Dashboard</span>
-
-                </a>
-
-            {% endif %}
-
-        </nav>
-
-
-        <!-- =================================
-             RIGHT SIDE
-        ================================== -->
-
-        <div class="user-menu">
-
-            <!-- Username -->
-
-            <span class="username">
-
-                <i class="bi bi-person-circle"></i>
-
-                <span class="username-text">
-
-                    {{ request.user.username }}
-
-                </span>
-
-            </span>
-
-
-            <!-- Notifications -->
-
-            <div class="notification-dropdown">
-
-                <button
-                    type="button"
-                    class="notification-btn"
-                    onclick="toggleNotifications()"
-                >
-
-                    <i class="bi bi-bell-fill"></i>
-
-                    {% if notification_count %}
-
-                        <span class="notification-count">
-
-                            {{ notification_count }}
-
-                        </span>
-
-                    {% endif %}
-
-                </button>
-
-
-                <div
-                    id="notificationMenu"
-                    class="notification-menu"
-                >
-
-                    <h4>
-
-                        <i class="bi bi-bell-fill"></i>
-
-                        Notifications
-
-                    </h4>
-
-
-                    {% if notifications %}
-
-                        {% for notification in notifications %}
-
-                            <div class="notification-item">
-
-                                <div class="notification-icon">
-
-                                    {% if notification.notification_type == "SUCCESS" %}
-
-                                        <i class="bi bi-check-circle-fill"></i>
-
-                                    {% elif notification.notification_type == "WARNING" %}
-
-                                        <i class="bi bi-exclamation-triangle-fill"></i>
-
-                                    {% elif notification.notification_type == "ERROR" %}
-
-                                        <i class="bi bi-x-circle-fill"></i>
-
-                                    {% else %}
-
-                                        <i class="bi bi-info-circle-fill"></i>
-
-                                    {% endif %}
-
-                                </div>
-
-
-                                <div class="notification-content">
-
-                                    <strong>
-
-                                        {{ notification.title }}
-
-                                    </strong>
-
-                                    <p>
-
-                                        {{ notification.message }}
-
-                                    </p>
-
-                                    <small>
-
-                                        <i class="bi bi-clock"></i>
-
-                                        {{ notification.created_at|timesince }} ago
-
-                                    </small>
-
-                                </div>
-
-                            </div>
-
-                        {% endfor %}
-
-
-                        <div class="notification-footer">
-
-                            <a href="{% url 'notification_list' %}">
-
-                                <i class="bi bi-list-ul"></i>
-
-                                View All
-
-                            </a>
-
-                        </div>
-
-
-                    {% else %}
-
-                        <div class="notification-empty">
-
-                            <i class="bi bi-check-circle-fill"></i>
-
-                            <p>No new notifications</p>
-
-                        </div>
-
-                    {% endif %}
+                    </a>
 
                 </div>
+
+                {% if request.user.is_authenticated %}
+
+                    <button
+                        type="button"
+                        class="hamburger-btn"
+                        id="hamburgerBtn"
+                        aria-label="Open navigation menu"
+                        aria-expanded="false"
+                    >
+
+                        <i class="bi bi-list"></i>
+
+                    </button>
+
+                {% endif %}
 
             </div>
 
 
-            <!-- Logout -->
+            {% if request.user.is_authenticated %}
 
-            <form
-                method="post"
-                action="{% url 'logout' %}"
-                class="logout-form"
-            >
+                <nav id="mainNav">
 
-                {% csrf_token %}
+                    {% if request.user.is_admin %}
 
-                <button
-                    type="submit"
-                    class="btn btn-danger btn-small"
-                >
+                        <a href="{% url 'dashboard' %}">
 
-                    <i class="bi bi-box-arrow-right"></i>
+                            <i class="bi bi-speedometer2"></i>
 
-                    <span>Logout</span>
+                            <span>Dashboard</span>
 
-                </button>
+                        </a>
 
-            </form>
+                        <a href="{% url 'student_list' %}">
+
+                            <i class="bi bi-people"></i>
+
+                            <span>Students</span>
+
+                        </a>
+
+                        <a href="{% url 'document_list' %}">
+
+                            <i class="bi bi-file-earmark-text"></i>
+
+                            <span>Documents</span>
+
+                        </a>
+
+                        <a href="{% url 'register_student' %}">
+
+                            <i class="bi bi-person-plus"></i>
+
+                            <span>Register Student</span>
+
+                        </a>
+
+                        <a href="{% url 'audit_logs' %}">
+
+                            <i class="bi bi-journal-text"></i>
+
+                            <span>Audit Logs</span>
+
+                        </a>
+
+                    {% elif request.user.is_student %}
+
+                        <a href="{% url 'dashboard' %}">
+
+                            <i class="bi bi-speedometer2"></i>
+
+                            <span>Dashboard</span>
+
+                        </a>
+
+                    {% endif %}
+
+                </nav>
+
+                <div class="user-menu">
+
+                    <!-- Username -->
+
+                    <span class="username">
+
+                        <i class="bi bi-person-circle"></i>
+
+                        <span class="username-text">
+
+                            {{ request.user.username }}
+
+                        </span>
+
+                    </span>
+
+                    <div class="notification-dropdown">
+
+                        <button
+                            type="button"
+                            class="notification-btn"
+                            onclick="toggleNotifications()"
+                        >
+
+                            <i class="bi bi-bell-fill"></i>
+
+                            {% if notification_count %}
+
+                                <span class="notification-count">
+
+                                    {{ notification_count }}
+
+                                </span>
+
+                            {% endif %}
+
+                        </button>
+
+
+                        <div
+                            id="notificationMenu"
+                            class="notification-menu"
+                        >
+
+                            <h4>
+
+                                <i class="bi bi-bell-fill"></i>
+
+                                Notifications
+
+                            </h4>
+
+
+                            {% if notifications %}
+
+                                {% for notification in notifications %}
+
+                                    <div class="notification-item">
+
+                                        <div class="notification-icon">
+
+                                            {% if notification.notification_type == "SUCCESS" %}
+
+                                                <i class="bi bi-check-circle-fill"></i>
+
+                                            {% elif notification.notification_type == "WARNING" %}
+
+                                                <i class="bi bi-exclamation-triangle-fill"></i>
+
+                                            {% elif notification.notification_type == "ERROR" %}
+
+                                                <i class="bi bi-x-circle-fill"></i>
+
+                                            {% else %}
+
+                                                <i class="bi bi-info-circle-fill"></i>
+
+                                            {% endif %}
+
+                                        </div>
+
+
+                                        <div class="notification-content">
+
+                                            <strong>
+
+                                                {{ notification.title }}
+
+                                            </strong>
+
+                                            <p>
+
+                                                {{ notification.message }}
+
+                                            </p>
+
+                                            <small>
+
+                                                <i class="bi bi-clock"></i>
+
+                                                {{ notification.created_at|timesince }} ago
+
+                                            </small>
+
+                                        </div>
+
+                                    </div>
+
+                                {% endfor %}
+
+
+                                <div class="notification-footer">
+
+                                    <a href="{% url 'notification_list' %}">
+
+                                        <i class="bi bi-list-ul"></i>
+
+                                        View All
+
+                                    </a>
+
+                                </div>
+
+
+                            {% else %}
+
+                                <div class="notification-empty">
+
+                                    <i class="bi bi-check-circle-fill"></i>
+
+                                    <p style="text-align: center;">No new notifications</p>
+
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                    <form
+                        method="post"
+                        action="{% url 'logout' %}"
+                        class="logout-form"
+                    >
+
+                        {% csrf_token %}
+
+                        <button
+                            type="submit"
+                            class="btn btn-danger btn-small"
+                        >
+
+                            <i class="bi bi-box-arrow-right"></i>
+
+                            <span>Logout</span>
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+            {% else %}
+
+                <div class="user-menu">
+
+                    <a
+                        href="{% url 'login' %}"
+                        class="btn btn-primary btn-small"
+                    >
+
+                        <i class="bi bi-box-arrow-in-right"></i>
+
+                        Login
+
+                    </a>
+
+                </div>
+
+            {% endif %}
 
         </div>
-
-
-    {% else %}
-
-        <!-- =================================
-             GUEST USER
-        ================================== -->
-
-        <div class="user-menu">
-
-            <a
-                href="{% url 'login' %}"
-                class="btn btn-primary btn-small"
-            >
-
-                <i class="bi bi-box-arrow-in-right"></i>
-
-                Login
-
-            </a>
-
-        </div>
-
-    {% endif %}
-
-</div>
-
-
 
     </header>
-
-    <!-- ==========================
-         Main Content
-    =========================== -->
 
     <main class="container">
         {% if messages %}
@@ -370,10 +331,6 @@
 
     </main>
 
-    <!-- ==========================
-         Footer
-    =========================== -->
-
     <footer>
 
         <p>
@@ -389,9 +346,6 @@
         <i class="bi bi-arrow-up"></i>
 
     </button>
-    <!-- ==========================
-         Auto-dismiss Alerts
-    =========================== -->
 
     <script>
 
