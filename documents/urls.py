@@ -12,4 +12,5 @@ urlpatterns = [
     path("documents/", views.document_list, name="document_list"),
     path("<int:document_id>/", views.document_detail, name="document_detail"),
     path("<int:document_id>/edit/", views.edit_document, name="edit_document"),
+    path("<int:document_id>/delete/", views.delete_document, name="delete_document"),
 ]

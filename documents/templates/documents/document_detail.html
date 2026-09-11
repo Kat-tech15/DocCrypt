@@ -229,6 +229,16 @@ Document Details
 
         </a>
 
+        <a href="{% url 'delete_document' document.id %}"
+           class="btn btn-danger">
+           
+           <i class="bi bi-pencil-square"></i>
+
+            Delete
+
+
+        </a>
+
         <a href="{% url 'student_detail' document.student.id %}"
            class="btn btn-secondary">
 

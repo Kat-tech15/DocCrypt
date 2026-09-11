@@ -13,6 +13,7 @@ class NotificationTitles:
 
     DOCUMENT_UPLOADED = "Document Uploaded"
     DOCUMENT_UPDATED = "Document Updated"
+    DOCUMENT_DELETED =  "Document Deleted"
 
     DOCUMENT_DOWNLOADED = "Document Downloaded"
     DOCUMENT_PREVIEWED = "Document Previewed"

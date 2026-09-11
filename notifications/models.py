@@ -8,6 +8,7 @@ class Notification(models.Model):
         SUCCESS = "SUCCESS", "Success"
         WARNING = "WARNING", "Warning"
         ERROR = "ERROR", "Error"
+        DANGER = "DANGER", "Danger"
 
     recipient = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="notifications")
     title = models.CharField(max_length=100)

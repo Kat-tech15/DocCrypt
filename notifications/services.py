@@ -60,6 +60,16 @@ class NotificationService:
         )
 
     @staticmethod
+    def danger(recipient, title, message):
+
+        return NotificationService.create(
+            recipient=recipient,
+            title=title,
+            message=message,
+            notification_type=Notification.Type.DANGER,
+        )
+
+    @staticmethod
     def profile_created(user):
 
         NotificationService.success(
@@ -99,6 +109,17 @@ class NotificationService:
             title=NotificationTitles.DOCUMENT_UPDATED,
             message=(
                 f"'{document.title}' has been updated successfuly."
+            ),
+        )
+
+    @staticmethod
+    def document_deleted(document):
+
+        NotificationService.danger(
+            recipient=document.student.user,
+            title=NotificationTitles.DOCUMENT_DELETED,
+            message=(
+                f"'{document.title}', has been deleted from your documents"
             ),
         )
 

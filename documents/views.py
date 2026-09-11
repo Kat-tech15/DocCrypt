@@ -357,3 +357,27 @@ def edit_document(request, document_id):
 
 
     return render(request, "documents/edit_document.html", {"form": form, "document": document})
+
+@login_required
+def delete_document(request, document_id):
+
+    if not request.user.is_admin:
+        return render(request, "errors/403.html", status=403)
+
+    document = get_object_or_404(Document, id=document_id)
+
+    document.delete()
+
+    NotificationService.document_deleted(document)
+    
+    AuditService.document_deleted(
+        request,
+            document,
+    )
+
+    return redirect("document_list")
+
+    return render(request, "documents/delete_document.html")
+
+
+    

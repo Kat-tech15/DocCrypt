@@ -128,6 +128,18 @@ class AuditService:
         )
 
     @staticmethod
+    def document_deleted(request, document):
+
+        AuditService.log(
+            request=request,
+            user=request.user,
+            action=AuditLog.Action.DELETE,
+            description=(
+                f'Deleted document "{document.title}".'
+            ),
+        )
+
+    @staticmethod
     def password_changed(request):
 
         AuditService.log(
